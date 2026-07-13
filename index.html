@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrimAI — See any beard style on YOUR face</title>
+<meta name="description" content="One selfie becomes your digital twin. See every beard, moustache and eyebrow style on you — matched to your face shape, with your real measurements.">
+<meta property="og:title" content="TrimAI — See any beard style on YOUR face, before you commit">
+<meta property="og:description" content="Your face, your shape, the style on you — with the science of why. Join the early-access waitlist.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230a0a0a'/%3E%3Ctext x='50' y='72' font-size='64' font-weight='800' font-family='Arial' fill='%234ade80' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100dvh; background: #0a0a0a; color: #e5e7eb;
+    display: flex; justify-content: center;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+  main { width: 100%; max-width: 560px; padding: 40px 22px 60px; display: flex; flex-direction: column; gap: 18px; }
+  .brand { font-size: 1.1rem; font-weight: 800; letter-spacing: 0.02em; color: #f9fafb; }
+  .brand span { color: #4ade80; }
+  h1 { font-size: clamp(1.6rem, 5vw, 2.2rem); line-height: 1.15; font-weight: 800; color: #f9fafb; margin-top: 6px; }
+  .subhead { font-size: 1rem; line-height: 1.6; color: #b9c0cc; }
+  ol.steps { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; padding-left: 20px; font-size: 0.9375rem; line-height: 1.55; color: #d1d5db; }
+  ul.points { list-style: none; display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border: 1px solid #1f2937; border-radius: 12px; background: #111827; font-size: 0.875rem; line-height: 1.5; color: #d1d5db; }
+  form { display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 1px solid #14532d; border-radius: 12px; background: #071810; }
+  .label { font-size: 1rem; font-weight: 700; color: #f9fafb; }
+  input[type=email] { min-height: 46px; border-radius: 8px; border: 1px solid #374151; background: #0a0a0a; color: #f9fafb; padding: 0 12px; font-size: 1rem; }
+  fieldset { border: none; display: flex; flex-direction: column; gap: 8px; }
+  legend { font-size: 0.8125rem; color: #9ca3af; margin-bottom: 4px; padding: 0; }
+  .radio { display: flex; gap: 8px; align-items: center; font-size: 0.875rem; color: #d1d5db; cursor: pointer; }
+  .radio input { accent-color: #4ade80; width: 16px; height: 16px; }
+  button { min-height: 48px; border: none; border-radius: 8px; background: #4ade80; color: #06281d; font-size: 1rem; font-weight: 700; cursor: pointer; }
+  button:disabled { opacity: 0.7; cursor: default; }
+  .error { font-size: 0.8125rem; color: #f87171; display: none; }
+  .success { font-size: 1rem; font-weight: 600; color: #4ade80; padding: 16px; border: 1px solid #14532d; border-radius: 12px; background: #071810; display: none; }
+  .footer { font-size: 0.75rem; color: #6b7280; margin-top: 10px; text-align: center; }
+  .footer a { color: #6b7280; }
+  .hp { position: absolute; left: -5000px; opacity: 0; }
+</style>
+</head>
+<body>
+<main>
+  <p class="brand">Trim<span>AI</span></p>
+
+  <h1>See any beard style on YOUR face — before you commit.</h1>
+  <p class="subhead">
+    TrimAI turns one selfie into your digital twin, then shows you every beard, moustache and
+    eyebrow style <em>on you</em> — matched to your face shape, with your real measurements.
+    No more guessing from photos of other people.
+  </p>
+
+  <ol class="steps">
+    <li><strong>One selfie.</strong> Your camera builds your digital twin — realistic, plus a CAD stencil with your shaving dimensions. It's unmistakably <em>you</em>.</li>
+    <li><strong>See it on you.</strong> Browse styles matched to your face shape and tap "See it on me" — the style appears on your own face in seconds.</li>
+    <li><strong>Make it real.</strong> Get your face's actual measurements and a "Show your barber" card — walk in knowing exactly what to ask for.</li>
+  </ol>
+
+  <ul class="points">
+    <li><strong>It's actually you.</strong> Identity-preserving AI — your face, skin and features stay exactly yours.</li>
+    <li><strong>Science, not stickers.</strong> Recommendations use your measured face shape and proportions.</li>
+    <li><strong>Private by design.</strong> Face analysis happens on your device; photos are used once to generate and never stored.</li>
+  </ul>
+
+  <p class="success" id="success" role="status"></p>
+
+  <form id="waitlist-form">
+    <label class="label" for="ea-email">Join the waitlist — be first to try it</label>
+    <input id="ea-email" type="email" placeholder="you@example.com" required autocomplete="email">
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <fieldset>
+      <legend>What would you use TrimAI for?</legend>
+      <label class="radio"><input type="radio" name="use-case" value="Deciding on a new style before committing"><span>Deciding on a new style before committing</span></label>
+      <label class="radio"><input type="radio" name="use-case" value="Keeping my current style sharp"><span>Keeping my current style sharp</span></label>
+      <label class="radio"><input type="radio" name="use-case" value="Growing my first beard"><span>Growing my first beard</span></label>
+      <label class="radio"><input type="radio" name="use-case" value="Showing my barber what I want"><span>Showing my barber what I want</span></label>
+      <label class="radio"><input type="radio" name="use-case" value="I'm a barber"><span>I'm a barber</span></label>
+    </fieldset>
+    <p class="error" id="error" role="alert"></p>
+    <button type="submit" id="cta">Join the waitlist</button>
+  </form>
+
+  <p class="footer">
+    TrimAI — facial hair, done right. Beard · Moustache · Eyebrows. For every face.<br>
+    <a href="privacy.html">Privacy</a>
+  </p>
+</main>
+
+<script>
+  var SB_URL = 'https://luorusshlaadifqjgncm.supabase.co';
+  var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx1b3J1c3NobGFhZGlmcWpnbmNtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAzMzkwODUsImV4cCI6MjA5NTkxNTA4NX0.BSSNIamRtLjpHU3eTqwmh_Qz6F2hrQia2FwouDc9dEk';
+
+  // Traffic source: ?src=reddit (or utm_source) — max 60 chars, remembered for the signup.
+  var params = new URLSearchParams(location.search);
+  var source = (params.get('src') || params.get('utm_source') || '').slice(0, 60) || null;
+  if (source) sessionStorage.setItem('ea_src', source);
+  else source = sessionStorage.getItem('ea_src') || null;
+
+  function sbInsert(table, row) {
+    return fetch(SB_URL + '/rest/v1/' + table, {
+      method: 'POST',
+      headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY,
+                 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify(row)
+    });
+  }
+
+  // Anonymous visit counter (one per browser session; no IP/UA/cookies stored).
+  if (!sessionStorage.getItem('ea_visited')) {
+    sessionStorage.setItem('ea_visited', '1');
+    sbInsert('waitlist_visits', { source: source }).catch(function () {});
+  }
+
+  document.getElementById('waitlist-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = document.getElementById('ea-email').value.trim();
+    var err = document.getElementById('error');
+    var ok = document.getElementById('success');
+    var cta = document.getElementById('cta');
+    err.style.display = 'none';
+    if (!/.+@.+\..+/.test(email)) {
+      err.textContent = 'Please enter a valid email address.';
+      err.style.display = 'block';
+      return;
+    }
+    // Honeypot filled = bot: pretend success, store nothing.
+    if (document.querySelector('.hp').value) {
+      ok.textContent = "You're on the list — we'll email you when early access opens.";
+      ok.style.display = 'block';
+      e.target.style.display = 'none';
+      return;
+    }
+    var useCaseEl = document.querySelector('input[name="use-case"]:checked');
+    cta.disabled = true;
+    cta.textContent = 'Joining…';
+    sbInsert('waitlist', { email: email, use_case: useCaseEl ? useCaseEl.value : null, source: source })
+      .then(function (res) {
+        if (res.status === 201 || res.status === 409) {
+          ok.textContent = res.status === 409
+            ? "You're already on the list — we'll be in touch."
+            : "You're on the list — we'll email you when early access opens.";
+          ok.style.display = 'block';
+          e.target.style.display = 'none';
+        } else {
+          throw new Error('status ' + res.status);
+        }
+      })
+      .catch(function () {
+        err.textContent = 'Something went wrong — please try again.';
+        err.style.display = 'block';
+        cta.disabled = false;
+        cta.textContent = 'Join the waitlist';
+      });
+  });
+</script>
+</body>
+</html>
